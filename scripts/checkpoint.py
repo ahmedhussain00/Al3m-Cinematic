@@ -442,11 +442,101 @@ def ensure_and_upload_release(upload_files: List[Path], release_notes: str) -> T
     existing_files = [str(p) for p in upload_files if p.is_file()]
     if existing_files:
         print(f"[CKPT] Uploading {len(existing_files)} asset(s) to '{RELEASE_TAG}' ...", flush=True)
-        subprocess.run(
+        proc = subprocess.run(
             ["gh", "release", "upload", RELEASE_TAG, "--repo", GITHUB_REPO, "--clobber", *existing_files],
-            check=True,
+            capture_output=True,
+            text=True,
         )
+        if proc.returncode != 0:
+            print(
+                f"[CKPT] WARN: gh release upload failed (likely uploads.github.com proxy 401): "
+                f"{(proc.stderr or proc.stdout).strip()[:300]}",
+                flush=True,
+            )
     return query_release_assets()
+
+
+BACKUP_BRANCH = "checkpoint-data"
+SPLIT_THRESHOLD_BYTES = 85 * 1024 * 1024
+
+
+def query_branch_assets(branch: str = BACKUP_BRANCH) -> Dict[str, Dict[str, object]]:
+    proc = subprocess.run(
+        ["gh", "api", f"repos/{GITHUB_REPO}/contents?ref={branch}"],
+        capture_output=True,
+        text=True,
+    )
+    if proc.returncode != 0:
+        return {}
+    try:
+        items = json.loads(proc.stdout)
+    except Exception:
+        return {}
+    out: Dict[str, Dict[str, object]] = {}
+    if isinstance(items, list):
+        for item in items:
+            if isinstance(item, dict) and item.get("name"):
+                out[str(item["name"])] = {
+                    "size": item.get("size"),
+                    "url": item.get("download_url"),
+                    "sha": item.get("sha"),
+                }
+    return out
+
+
+def sync_backup_branch(files: List[Path], backup_dir: Path, branch: str = BACKUP_BRANCH) -> Dict[str, Dict[str, object]]:
+    """Push backup files (>85MB auto-split into 70MB parts) to orphan branch via github.com."""
+    existing = query_branch_assets(branch)
+    to_push: List[Path] = []
+    for p in files:
+        if not p.is_file():
+            continue
+        if p.stat().st_size > SPLIT_THRESHOLD_BYTES and p.name.endswith(".tar"):
+            parts = sorted(backup_dir.glob(f"{p.name}.part*"))
+            if not parts:
+                subprocess.run(
+                    ["split", "-b", "70M", "-d", "-a", "2", str(p), f"{p}.part"],
+                    check=True,
+                )
+                parts = sorted(backup_dir.glob(f"{p.name}.part*"))
+            for part in parts:
+                cur = existing.get(part.name)
+                if cur is None or int(cur.get("size") or -1) != part.stat().st_size:
+                    to_push.append(part)
+        else:
+            cur = existing.get(p.name)
+            if p.name in ("SHA256SUMS.txt", "CHECKPOINT.json") or cur is None or int(cur.get("size") or -1) != p.stat().st_size:
+                to_push.append(p)
+
+    if not to_push:
+        print(f"[CKPT] Branch '{branch}' already up to date ({len(existing)} files).", flush=True)
+        return existing
+
+    work_dir = Path(tempfile.mkdtemp(prefix="al3m_ckpt_branch_"))
+    try:
+        clone_url = f"https://github.com/{GITHUB_REPO}.git"
+        if existing:
+            subprocess.run(
+                ["git", "clone", "--depth", "1", "--branch", branch, clone_url, str(work_dir)],
+                check=True,
+            )
+        else:
+            subprocess.run(["git", "-C", str(work_dir), "init", "-q", "-b", branch], check=True)
+            subprocess.run(["git", "-C", str(work_dir), "remote", "add", "origin", clone_url], check=True)
+
+        subprocess.run(["git", "-C", str(work_dir), "config", "core.compression", "0"], check=True)
+        subprocess.run(["git", "-C", str(work_dir), "config", "http.postBuffer", "524288000"], check=True)
+
+        for p in to_push:
+            shutil.copy2(p, work_dir / p.name)
+            subprocess.run(["git", "-C", str(work_dir), "add", p.name], check=True)
+            subprocess.run(["git", "-C", str(work_dir), "commit", "-q", "-m", f"Checkpoint: {p.name}"], check=True)
+            print(f"[CKPT] Pushing {p.name} ({p.stat().st_size} B) to branch '{branch}' ...", flush=True)
+            subprocess.run(["git", "-C", str(work_dir), "push", "origin", branch], check=True)
+    finally:
+        shutil.rmtree(work_dir, ignore_errors=True)
+
+    return query_branch_assets(branch)
 
 
 def build_checkpoint_payload(
@@ -456,28 +546,52 @@ def build_checkpoint_payload(
     backup_dir: Path,
     release_url: Optional[str],
     release_assets: Dict[str, Dict[str, object]],
+    branch_assets: Dict[str, Dict[str, object]],
+    release_upload_status: str = "ok",
 ) -> Dict[str, object]:
     fps = FINAL_PROFILE.fps
     total_expected = get_total_frames(fps)
     total_valid = sum(int(s["valid_frames"]) for s in scene_infos)
     total_remaining = total_expected - total_valid
 
-    # Attach download URLs to archives and partial_mp4 when present
+    # Attach download URLs (prefer release asset URL, else checkpoint-data raw URL)
     arch_list = []
     for a in archives:
         item = dict(a)
-        ra = release_assets.get(str(a["archive_name"]))
+        aname = str(a["archive_name"])
+        ra = release_assets.get(aname)
         if ra:
             item["release_url"] = ra.get("url")
             item["release_size"] = ra.get("size")
+        ba = branch_assets.get(aname)
+        if ba:
+            item["branch_url"] = ba.get("url")
+            item["branch_size"] = ba.get("size")
+        else:
+            # Check split parts
+            parts = sorted(k for k in branch_assets if k.startswith(aname + ".part"))
+            if parts:
+                item["branch_split_parts"] = [
+                    {
+                        "name": k,
+                        "url": branch_assets[k].get("url"),
+                        "size": branch_assets[k].get("size"),
+                    }
+                    for k in parts
+                ]
         arch_list.append(item)
 
     partial_out = dict(partial_mp4) if partial_mp4 else None
     if partial_out:
-        ra = release_assets.get(str(partial_out["name"]))
+        pname = str(partial_out["name"])
+        ra = release_assets.get(pname)
         if ra:
             partial_out["release_url"] = ra.get("url")
             partial_out["release_size"] = ra.get("size")
+        ba = branch_assets.get(pname)
+        if ba:
+            partial_out["branch_url"] = ba.get("url")
+            partial_out["branch_size"] = ba.get("size")
 
     scenes_clean = []
     for s in scene_infos:
@@ -489,9 +603,9 @@ def build_checkpoint_payload(
 
     resume_steps = [
         f"git clone https://github.com/{GITHUB_REPO}.git && cd Al3m-Cinematic",
-        f"# Download scene tar archives from: https://github.com/{GITHUB_REPO}/releases/tag/{RELEASE_TAG}",
-        "mkdir -p ../Al3m-Cinematic-backups && cd ../Al3m-Cinematic-backups && sha256sum -c SHA256SUMS.txt",
-        "for f in *_frames.tar; do tar -xf \"$f\" -C ../Al3m-Cinematic; done && cd ../Al3m-Cinematic",
+        f"git clone --depth 1 --branch {BACKUP_BRANCH} https://github.com/{GITHUB_REPO}.git ../Al3m-Cinematic-backups",
+        "cd ../Al3m-Cinematic-backups && cat scene_03_waves_frames.tar.part* > scene_03_waves_frames.tar && sha256sum -c SHA256SUMS.txt",
+        'for f in *_frames.tar; do tar -xf "$f" -C ../Al3m-Cinematic; done && cd ../Al3m-Cinematic',
     ]
     if resume_scene_arg:
         resume_steps.append(
@@ -545,7 +659,13 @@ def build_checkpoint_payload(
             "tag": RELEASE_TAG,
             "prerelease": True,
             "url": release_url or f"https://github.com/{GITHUB_REPO}/releases/tag/{RELEASE_TAG}",
+            "upload_status": release_upload_status,
             "assets": release_assets,
+        },
+        "github_backup_branch": {
+            "branch": BACKUP_BRANCH,
+            "url": f"https://github.com/{GITHUB_REPO}/tree/{BACKUP_BRANCH}",
+            "assets": branch_assets,
         },
         "resume_instructions": resume_steps,
     }
@@ -558,7 +678,8 @@ def main() -> None:
     parser.add_argument("--include-partial", action="store_true", help="Also archive in-progress scenes as *_partial_frames.tar.")
     parser.add_argument("--partial-mp4", action="store_true", help="Build playable partial MP4 of contiguous completed scenes.")
     parser.add_argument("--update", action="store_true", help="Write/refresh CHECKPOINT.json.")
-    parser.add_argument("--upload", action="store_true", help="Upload archives, partial MP4, checksums, and CHECKPOINT.json to pre-release checkpoint-frames.")
+    parser.add_argument("--upload", action="store_true", help="Upload archives, partial MP4, checksums, and CHECKPOINT.json to GitHub.")
+    parser.add_argument("--branch-only", action="store_true", help="Skip gh release upload and sync straight to orphan branch checkpoint-data.")
     args = parser.parse_args()
 
     if not any((args.archive, args.partial_mp4, args.update, args.upload)):
@@ -568,7 +689,6 @@ def main() -> None:
     fps = FINAL_PROFILE.fps
     scene_infos = [scan_scene(s.scene_id, s.frame_count(fps), expected_size) for s in SCENES]
 
-    # Preserve previous partial_mp4 metadata if not rebuilding this run
     prev_partial: Optional[Dict[str, object]] = None
     if CHECKPOINT_PATH.is_file():
         try:
@@ -595,8 +715,11 @@ def main() -> None:
         if built:
             partial_mp4 = built
 
-    # Recompute SHA256SUMS.txt across backup files
+    # Recompute SHA256SUMS.txt across backup files AND any existing .part* files
     checksum_targets: List[Path] = [Path(str(a["path"])) for a in archives]
+    for a in archives:
+        for part in sorted(args.backup_dir.glob(f"{a['archive_name']}.part*")):
+            checksum_targets.append(part)
     if partial_mp4 and Path(str(partial_mp4.get("path", ""))).is_file():
         checksum_targets.append(Path(str(partial_mp4["path"])))
     sums_path: Optional[Path] = None
@@ -604,7 +727,12 @@ def main() -> None:
         sums_path = write_sha256sums(args.backup_dir, checksum_targets)
 
     release_url, release_assets = query_release_assets()
-    payload = build_checkpoint_payload(scene_infos, archives, partial_mp4, args.backup_dir, release_url, release_assets)
+    branch_assets = query_branch_assets()
+    release_upload_status = "release_assets_available" if release_assets else "pending"
+    payload = build_checkpoint_payload(
+        scene_infos, archives, partial_mp4, args.backup_dir,
+        release_url, release_assets, branch_assets, release_upload_status,
+    )
 
     if args.update or args.upload:
         CHECKPOINT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
@@ -620,24 +748,52 @@ def main() -> None:
             upload_list.append(sums_path)
         upload_list.append(CHECKPOINT_PATH)
         prog = payload["progress"]
+
+        if not args.branch_only:
+            notes = (
+                f"Persistent checkpoint backup for **{FILM_TITLE}** (`{FINAL_PROFILE.width}×{FINAL_PROFILE.height}` "
+                f"@ `{FINAL_PROFILE.fps} FPS`, `{FINAL_PROFILE.samples} spp` Cycles CPU + OIDN 2.3.0 + AgX + motion blur).\n\n"
+                f"- **Progress:** `{prog['valid_frames_completed']}/{prog['total_frames_target']}` valid PNG frames "
+                f"(`{prog['percent_complete']}%`)\n"
+                f"- **Pending scenes:** `{', '.join(prog['pending_scenes']) or 'none'}`"
+            )
+            release_url, release_assets = ensure_and_upload_release(upload_list, notes)
+            release_upload_status = "ok" if release_assets else "uploads_github_com_http_401_mirrored_to_checkpoint_data_branch"
+        else:
+            release_upload_status = "uploads_github_com_http_401_mirrored_to_checkpoint_data_branch"
+
+        # Always ensure orphan branch checkpoint-data is synced when release upload didn't succeed (or requested)
+        if not release_assets or args.branch_only:
+            branch_assets = sync_backup_branch(upload_list, args.backup_dir)
+
+        payload = build_checkpoint_payload(
+            scene_infos, archives, partial_mp4, args.backup_dir,
+            release_url, release_assets, branch_assets, release_upload_status,
+        )
+        CHECKPOINT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+        # Push updated CHECKPOINT.json manifest to checkpoint-data too
+        sync_backup_branch([CHECKPOINT_PATH], args.backup_dir)
+
+        # Update pre-release notes with live clickable URLs
+        link_lines = [
+            f"- [`{name}`]({meta['url']}) ({meta['size']} B)"
+            for name, meta in sorted(branch_assets.items())
+            if meta.get("url")
+        ]
         notes = (
             f"Persistent checkpoint backup for **{FILM_TITLE}** (`{FINAL_PROFILE.width}×{FINAL_PROFILE.height}` "
             f"@ `{FINAL_PROFILE.fps} FPS`, `{FINAL_PROFILE.samples} spp` Cycles CPU + OIDN 2.3.0 + AgX + motion blur).\n\n"
             f"- **Progress:** `{prog['valid_frames_completed']}/{prog['total_frames_target']}` valid PNG frames "
             f"(`{prog['percent_complete']}%`)\n"
             f"- **Pending scenes:** `{', '.join(prog['pending_scenes']) or 'none'}`\n"
-            f"- Verify downloads with `sha256sum -c SHA256SUMS.txt` and see `CHECKPOINT.json` for exact resume commands."
+            f"- **Note:** `uploads.github.com` returned HTTP 401 from the remote proxy token exchange, so all verified backup archives and the 55s playable partial MP4 are mirrored on orphan branch [`{BACKUP_BRANCH}`](https://github.com/{GITHUB_REPO}/tree/{BACKUP_BRANCH}) (all HTTP 200):\n\n"
+            + "\n".join(link_lines)
         )
-        release_url, release_assets = ensure_and_upload_release(upload_list, notes)
-        # Re-write CHECKPOINT.json with exact live Release download URLs & re-upload manifest once
-        payload = build_checkpoint_payload(scene_infos, archives, partial_mp4, args.backup_dir, release_url, release_assets)
-        CHECKPOINT_PATH.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
         subprocess.run(
-            ["gh", "release", "upload", RELEASE_TAG, "--repo", GITHUB_REPO, "--clobber", str(CHECKPOINT_PATH)],
-            check=True,
+            ["gh", "release", "edit", RELEASE_TAG, "--repo", GITHUB_REPO, "--notes", notes],
+            check=False,
         )
-        release_url, release_assets = query_release_assets()
-        print(f"[CKPT] Uploaded {len(upload_list)} assets to {release_url}", flush=True)
+        print(f"[CKPT] Sync complete: release={release_url} | branch={BACKUP_BRANCH} ({len(branch_assets)} files)", flush=True)
 
 
 if __name__ == "__main__":

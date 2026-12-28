@@ -1,11 +1,11 @@
 {
   "film_title": "Earth: The Final Rotation",
   "repository": "ahmedhussain00/Al3m-Cinematic",
-  "updated_utc": "2026-12-28T04:59:31.818305+00:00",
+  "updated_utc": "2026-12-28T05:03:54.913933+00:00",
   "git": {
     "branch": "main",
-    "commit": "a9a5ba9fb48e42d2c31e889400e2ec2d4e66663b",
-    "commit_short": "a9a5ba9"
+    "commit": "b26f06f0b341c24c32a3a6bda262f5268b58202e",
+    "commit_short": "b26f06f"
   },
   "render_profile": {
     "name": "final",
@@ -29,9 +29,9 @@
   "scene_format_note": "No binary .blend files are used: all 6 scenes are 100% deterministic procedural Python scripts under src/scenes/*.py consuming assets/textures/*.png and assets/audio/soundtrack.wav.",
   "progress": {
     "total_frames_target": 720,
-    "valid_frames_completed": 660,
-    "remaining_frames": 60,
-    "percent_complete": 91.67,
+    "valid_frames_completed": 676,
+    "remaining_frames": 44,
+    "percent_complete": 93.89,
     "pending_scenes": [
       "scene_06_pullback"
     ],
@@ -133,28 +133,12 @@
       "scene_id": "scene_06_pullback",
       "dir": "renders/final/scene_06_pullback",
       "expected_frames": 60,
-      "valid_frames": 0,
-      "missing_count": 60,
+      "valid_frames": 16,
+      "missing_count": 44,
       "missing_ranges": [
-        "1..60"
+        "17..60"
       ],
       "missing_frames": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
         17,
         18,
         19,
@@ -201,8 +185,8 @@
         60
       ],
       "invalid_frames": [],
-      "status": "pending",
-      "valid_bytes": 0,
+      "status": "in_progress",
+      "valid_bytes": 8390656,
       "stats_files": []
     }
   ],
@@ -215,7 +199,9 @@
       "partial": false,
       "frame_count": 120,
       "size_bytes": 78899200,
-      "sha256": "7f1c77fc245a4f51205ec91564b9fb1b05e285a488a8fd43b9f0913148569e41"
+      "sha256": "7f1c77fc245a4f51205ec91564b9fb1b05e285a488a8fd43b9f0913148569e41",
+      "branch_url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_01_orbit_frames.tar",
+      "branch_size": 78899200
     },
     {
       "scene_id": "scene_02_city",
@@ -224,7 +210,9 @@
       "partial": false,
       "frame_count": 120,
       "size_bytes": 83056640,
-      "sha256": "28b694847754331090f205db320fcc931b86252a684f761a750408906c9e7705"
+      "sha256": "28b694847754331090f205db320fcc931b86252a684f761a750408906c9e7705",
+      "branch_url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_02_city_frames.tar",
+      "branch_size": 83056640
     },
     {
       "scene_id": "scene_03_waves",
@@ -233,7 +221,19 @@
       "partial": false,
       "frame_count": 180,
       "size_bytes": 130334720,
-      "sha256": "6d37cacdbe1e8d63e5f61b5cfff2c2ad5066c111ffb15e6cd2b5d705b1ecb3e4"
+      "sha256": "6d37cacdbe1e8d63e5f61b5cfff2c2ad5066c111ffb15e6cd2b5d705b1ecb3e4",
+      "branch_split_parts": [
+        {
+          "name": "scene_03_waves_frames.tar.part00",
+          "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_03_waves_frames.tar.part00",
+          "size": 73400320
+        },
+        {
+          "name": "scene_03_waves_frames.tar.part01",
+          "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_03_waves_frames.tar.part01",
+          "size": 56934400
+        }
+      ]
     },
     {
       "scene_id": "scene_04_aerial",
@@ -242,7 +242,9 @@
       "partial": false,
       "frame_count": 120,
       "size_bytes": 84500480,
-      "sha256": "b6a76412ec74cd5327ba6533f815f32c68e8ccddcd3ecdf048ed5947f0fa99d5"
+      "sha256": "b6a76412ec74cd5327ba6533f815f32c68e8ccddcd3ecdf048ed5947f0fa99d5",
+      "branch_url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_04_aerial_frames.tar",
+      "branch_size": 84500480
     },
     {
       "scene_id": "scene_05_ascent",
@@ -251,7 +253,9 @@
       "partial": false,
       "frame_count": 120,
       "size_bytes": 59648000,
-      "sha256": "d64457916a20247cb6fa69af0f5f400b7bc3751cd11f7dc2518105240d8664c8"
+      "sha256": "d64457916a20247cb6fa69af0f5f400b7bc3751cd11f7dc2518105240d8664c8",
+      "branch_url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_05_ascent_frames.tar",
+      "branch_size": 59648000
     }
   ],
   "partial_mp4": {
@@ -287,18 +291,72 @@
         55.0
       ]
     },
-    "decode_check": "ok"
+    "decode_check": "ok",
+    "branch_url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/Earth-The-Final-Rotation-partial-55s.mp4",
+    "branch_size": 23459028
   },
   "github_release": {
     "tag": "checkpoint-frames",
     "prerelease": true,
     "url": "https://github.com/ahmedhussain00/Al3m-Cinematic/releases/tag/checkpoint-frames",
+    "upload_status": "uploads_github_com_http_401_mirrored_to_checkpoint_data_branch",
     "assets": {}
+  },
+  "github_backup_branch": {
+    "branch": "checkpoint-data",
+    "url": "https://github.com/ahmedhussain00/Al3m-Cinematic/tree/checkpoint-data",
+    "assets": {
+      "CHECKPOINT.json": {
+        "size": 11716,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/CHECKPOINT.json",
+        "sha": "4d1acaa12348f57e9610780bad71758176f7bb39"
+      },
+      "Earth-The-Final-Rotation-partial-55s.mp4": {
+        "size": 23459028,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/Earth-The-Final-Rotation-partial-55s.mp4",
+        "sha": "b92d2689d9dc74b5e026ae157a5835a5c9b3fded"
+      },
+      "SHA256SUMS.txt": {
+        "size": 766,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/SHA256SUMS.txt",
+        "sha": "04a37b41e0ab564f74da96e80c5291a0710aa7bf"
+      },
+      "scene_01_orbit_frames.tar": {
+        "size": 78899200,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_01_orbit_frames.tar",
+        "sha": "cbcf22772e4182ee47f1e7166fcd92216f4edeac"
+      },
+      "scene_02_city_frames.tar": {
+        "size": 83056640,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_02_city_frames.tar",
+        "sha": "efa3c234e87445b7fef99b1bcc653f12e9cb84d1"
+      },
+      "scene_03_waves_frames.tar.part00": {
+        "size": 73400320,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_03_waves_frames.tar.part00",
+        "sha": "124093113f2407209e096f9e3be764ca46df6e14"
+      },
+      "scene_03_waves_frames.tar.part01": {
+        "size": 56934400,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_03_waves_frames.tar.part01",
+        "sha": "1982f099518f8561b23263f23b945605acfe3d02"
+      },
+      "scene_04_aerial_frames.tar": {
+        "size": 84500480,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_04_aerial_frames.tar",
+        "sha": "0c85494fc160b5fe84c9a34b8dad334ddc4aff8f"
+      },
+      "scene_05_ascent_frames.tar": {
+        "size": 59648000,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_05_ascent_frames.tar",
+        "sha": "339748d325f347e8c30bc72f309afe545aeac06d"
+      }
+    }
   },
   "resume_instructions": [
     "git clone https://github.com/ahmedhussain00/Al3m-Cinematic.git && cd Al3m-Cinematic",
-    "# Download scene tar archives from: https://github.com/ahmedhussain00/Al3m-Cinematic/releases/tag/checkpoint-frames",
-    "mkdir -p ../Al3m-Cinematic-backups && cd ../Al3m-Cinematic-backups && sha256sum -c SHA256SUMS.txt",
+    "git clone --depth 1 --branch checkpoint-data https://github.com/ahmedhussain00/Al3m-Cinematic.git ../Al3m-Cinematic-backups",
+    "cd ../Al3m-Cinematic-backups && cat scene_03_waves_frames.tar.part* > scene_03_waves_frames.tar && sha256sum -c SHA256SUMS.txt",
     "for f in *_frames.tar; do tar -xf \"$f\" -C ../Al3m-Cinematic; done && cd ../Al3m-Cinematic",
     "python3 src/pipeline/render_final.py --scenes scene_06_pullback --resume --workers 1",
     "python3 src/pipeline/mux_video.py"
