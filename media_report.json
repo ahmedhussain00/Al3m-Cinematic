@@ -1,0 +1,209 @@
+{
+  "film_title": "Earth: The Final Rotation",
+  "output_path": "/home/antigravity/Al3m-Cinematic/renders/final/Earth-The-Final-Rotation.mp4",
+  "file_size_bytes": 24314314,
+  "file_size_mb": 23.19,
+  "duration_sec": 60.0,
+  "target_duration_sec": 60.0,
+  "duration_error_sec": 0.0,
+  "transition_mode": "hard",
+  "native_resolution": "960x540",
+  "upscaled": false,
+  "frame_interpolated": false,
+  "video": {
+    "codec": "h264",
+    "profile": "High",
+    "pix_fmt": "yuv420p",
+    "width": 960,
+    "height": 540,
+    "r_frame_rate": "12/1",
+    "avg_frame_rate": "12/1",
+    "nb_frames": 720,
+    "expected_frames": 720,
+    "bit_rate": 2987214
+  },
+  "audio": {
+    "codec": "aac",
+    "sample_rate": 48000,
+    "channels": 2,
+    "bit_rate": 250827,
+    "source_duration_sec": 60.0
+  },
+  "decode_check_passed": true,
+  "decode_errors": "",
+  "scenes": [
+    {
+      "scene_id": "scene_01_orbit",
+      "start_sec": 0.0,
+      "end_sec": 10.0,
+      "frames": 120
+    },
+    {
+      "scene_id": "scene_02_city",
+      "start_sec": 10.0,
+      "end_sec": 20.0,
+      "frames": 120
+    },
+    {
+      "scene_id": "scene_03_waves",
+      "start_sec": 20.0,
+      "end_sec": 35.0,
+      "frames": 180
+    },
+    {
+      "scene_id": "scene_04_aerial",
+      "start_sec": 35.0,
+      "end_sec": 45.0,
+      "frames": 120
+    },
+    {
+      "scene_id": "scene_05_ascent",
+      "start_sec": 45.0,
+      "end_sec": 55.0,
+      "frames": 120
+    },
+    {
+      "scene_id": "scene_06_pullback",
+      "start_sec": 55.0,
+      "end_sec": 60.0,
+      "frames": 60
+    }
+  ],
+  "ffprobe_raw": {
+    "streams": [
+      {
+        "index": 0,
+        "codec_name": "h264",
+        "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+        "profile": "High",
+        "codec_type": "video",
+        "codec_tag_string": "avc1",
+        "codec_tag": "0x31637661",
+        "width": 960,
+        "height": 540,
+        "coded_width": 960,
+        "coded_height": 540,
+        "closed_captions": 0,
+        "film_grain": 0,
+        "has_b_frames": 2,
+        "sample_aspect_ratio": "1:1",
+        "display_aspect_ratio": "16:9",
+        "pix_fmt": "yuv420p",
+        "level": 31,
+        "chroma_location": "left",
+        "field_order": "progressive",
+        "refs": 1,
+        "is_avc": "true",
+        "nal_length_size": "4",
+        "id": "0x1",
+        "r_frame_rate": "12/1",
+        "avg_frame_rate": "12/1",
+        "time_base": "1/12288",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 737280,
+        "duration": "60.000000",
+        "bit_rate": "2987214",
+        "bits_per_raw_sample": "8",
+        "nb_frames": "720",
+        "extradata_size": 47,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "VideoHandler",
+          "vendor_id": "[0][0][0][0]",
+          "encoder": "Lavc60.31.102 libx264"
+        }
+      },
+      {
+        "index": 1,
+        "codec_name": "aac",
+        "codec_long_name": "AAC (Advanced Audio Coding)",
+        "profile": "LC",
+        "codec_type": "audio",
+        "codec_tag_string": "mp4a",
+        "codec_tag": "0x6134706d",
+        "sample_fmt": "fltp",
+        "sample_rate": "48000",
+        "channels": 2,
+        "channel_layout": "stereo",
+        "bits_per_sample": 0,
+        "initial_padding": 0,
+        "id": "0x2",
+        "r_frame_rate": "0/0",
+        "avg_frame_rate": "0/0",
+        "time_base": "1/48000",
+        "start_pts": 0,
+        "start_time": "0.000000",
+        "duration_ts": 2880000,
+        "duration": "60.000000",
+        "bit_rate": "250827",
+        "nb_frames": "2814",
+        "extradata_size": 5,
+        "disposition": {
+          "default": 1,
+          "dub": 0,
+          "original": 0,
+          "comment": 0,
+          "lyrics": 0,
+          "karaoke": 0,
+          "forced": 0,
+          "hearing_impaired": 0,
+          "visual_impaired": 0,
+          "clean_effects": 0,
+          "attached_pic": 0,
+          "timed_thumbnails": 0,
+          "non_diegetic": 0,
+          "captions": 0,
+          "descriptions": 0,
+          "metadata": 0,
+          "dependent": 0,
+          "still_image": 0
+        },
+        "tags": {
+          "language": "und",
+          "handler_name": "SoundHandler",
+          "vendor_id": "[0][0][0][0]"
+        }
+      }
+    ],
+    "format": {
+      "filename": "/home/antigravity/Al3m-Cinematic/renders/final/Earth-The-Final-Rotation.mp4",
+      "nb_streams": 2,
+      "nb_programs": 0,
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "format_long_name": "QuickTime / MOV",
+      "start_time": "0.000000",
+      "duration": "60.000000",
+      "size": "24314314",
+      "bit_rate": "3241908",
+      "probe_score": 100,
+      "tags": {
+        "major_brand": "isom",
+        "minor_version": "512",
+        "compatible_brands": "isomiso2avc1mp41",
+        "title": "Earth: The Final Rotation",
+        "encoder": "Lavf60.16.100"
+      }
+    }
+  }
+}
