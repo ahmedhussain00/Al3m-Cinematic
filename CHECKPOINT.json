@@ -1,11 +1,11 @@
 {
   "film_title": "Earth: The Final Rotation",
   "repository": "ahmedhussain00/Al3m-Cinematic",
-  "updated_utc": "2026-12-28T05:03:54.913933+00:00",
+  "updated_utc": "2026-12-28T05:16:45.454036+00:00",
   "git": {
     "branch": "main",
-    "commit": "b26f06f0b341c24c32a3a6bda262f5268b58202e",
-    "commit_short": "b26f06f"
+    "commit": "02aa31ad6b61fa731635841fd3d0e7c12806bfeb",
+    "commit_short": "02aa31a"
   },
   "render_profile": {
     "name": "final",
@@ -29,13 +29,11 @@
   "scene_format_note": "No binary .blend files are used: all 6 scenes are 100% deterministic procedural Python scripts under src/scenes/*.py consuming assets/textures/*.png and assets/audio/soundtrack.wav.",
   "progress": {
     "total_frames_target": 720,
-    "valid_frames_completed": 676,
-    "remaining_frames": 44,
-    "percent_complete": 93.89,
-    "pending_scenes": [
-      "scene_06_pullback"
-    ],
-    "all_frames_complete": false
+    "valid_frames_completed": 720,
+    "remaining_frames": 0,
+    "percent_complete": 100.0,
+    "pending_scenes": [],
+    "all_frames_complete": true
   },
   "scenes": [
     {
@@ -133,61 +131,18 @@
       "scene_id": "scene_06_pullback",
       "dir": "renders/final/scene_06_pullback",
       "expected_frames": 60,
-      "valid_frames": 16,
-      "missing_count": 44,
-      "missing_ranges": [
-        "17..60"
-      ],
-      "missing_frames": [
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40,
-        41,
-        42,
-        43,
-        44,
-        45,
-        46,
-        47,
-        48,
-        49,
-        50,
-        51,
-        52,
-        53,
-        54,
-        55,
-        56,
-        57,
-        58,
-        59,
-        60
-      ],
+      "valid_frames": 60,
+      "missing_count": 0,
+      "missing_ranges": [],
+      "missing_frames": [],
       "invalid_frames": [],
-      "status": "in_progress",
-      "valid_bytes": 8390656,
-      "stats_files": []
+      "status": "complete",
+      "valid_bytes": 23244855,
+      "stats_files": [
+        "stats_001_020.json",
+        "stats_021_040.json",
+        "stats_041_060.json"
+      ]
     }
   ],
   "backup_dir": "/home/antigravity/Al3m-Cinematic-backups",
@@ -256,6 +211,17 @@
       "sha256": "d64457916a20247cb6fa69af0f5f400b7bc3751cd11f7dc2518105240d8664c8",
       "branch_url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_05_ascent_frames.tar",
       "branch_size": 59648000
+    },
+    {
+      "scene_id": "scene_06_pullback",
+      "archive_name": "scene_06_pullback_frames.tar",
+      "path": "/home/antigravity/Al3m-Cinematic-backups/scene_06_pullback_frames.tar",
+      "partial": false,
+      "frame_count": 60,
+      "size_bytes": 23367680,
+      "sha256": "adba1ff15ca620765e32db168bb0aa31a34d11961e4731eef83e16442535ea87",
+      "branch_url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_06_pullback_frames.tar",
+      "branch_size": 23367680
     }
   ],
   "partial_mp4": {
@@ -307,9 +273,9 @@
     "url": "https://github.com/ahmedhussain00/Al3m-Cinematic/tree/checkpoint-data",
     "assets": {
       "CHECKPOINT.json": {
-        "size": 11716,
+        "size": 11758,
         "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/CHECKPOINT.json",
-        "sha": "4d1acaa12348f57e9610780bad71758176f7bb39"
+        "sha": "b434ac302e5a47bf11de211ffb14fa1275b924fd"
       },
       "Earth-The-Final-Rotation-partial-55s.mp4": {
         "size": 23459028,
@@ -317,9 +283,9 @@
         "sha": "b92d2689d9dc74b5e026ae157a5835a5c9b3fded"
       },
       "SHA256SUMS.txt": {
-        "size": 766,
+        "size": 861,
         "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/SHA256SUMS.txt",
-        "sha": "04a37b41e0ab564f74da96e80c5291a0710aa7bf"
+        "sha": "848db0de1db108b28452e93194ce3a6687a021e6"
       },
       "scene_01_orbit_frames.tar": {
         "size": 78899200,
@@ -350,6 +316,11 @@
         "size": 59648000,
         "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_05_ascent_frames.tar",
         "sha": "339748d325f347e8c30bc72f309afe545aeac06d"
+      },
+      "scene_06_pullback_frames.tar": {
+        "size": 23367680,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_06_pullback_frames.tar",
+        "sha": "98f74f99793c0ce98577999b2ba288ac4616b5b3"
       }
     }
   },
@@ -358,7 +329,7 @@
     "git clone --depth 1 --branch checkpoint-data https://github.com/ahmedhussain00/Al3m-Cinematic.git ../Al3m-Cinematic-backups",
     "cd ../Al3m-Cinematic-backups && cat scene_03_waves_frames.tar.part* > scene_03_waves_frames.tar && sha256sum -c SHA256SUMS.txt",
     "for f in *_frames.tar; do tar -xf \"$f\" -C ../Al3m-Cinematic; done && cd ../Al3m-Cinematic",
-    "python3 src/pipeline/render_final.py --scenes scene_06_pullback --resume --workers 1",
+    "# All 720 frames are already complete!",
     "python3 src/pipeline/mux_video.py"
   ]
 }
