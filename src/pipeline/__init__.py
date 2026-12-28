@@ -1,0 +1,43 @@
+"""Pipeline package for Earth: The Final Rotation."""
+
+from .config import (
+    ASSETS_DIR,
+    AUDIO_PATH,
+    BENCHMARK_REPORT_PATH,
+    FILM_TITLE,
+    FINAL_MP4_PATH,
+    FINAL_PROFILE,
+    FINAL_RENDERS_DIR,
+    MEDIA_REPORT_PATH,
+    PREVIEW_PROFILE,
+    PREVIEW_RENDERS_DIR,
+    PROJECT_ROOT,
+    SCENES,
+    TEXTURES_DIR,
+    TOTAL_DURATION_SEC,
+    RenderProfile,
+    SceneSpec,
+    build_scene_runtime_config,
+    get_scene_by_id,
+)
+
+__all__ = [
+    "ASSETS_DIR",
+    "AUDIO_PATH",
+    "BENCHMARK_REPORT_PATH",
+    "FILM_TITLE",
+    "FINAL_MP4_PATH",
+    "FINAL_PROFILE",
+    "FINAL_RENDERS_DIR",
+    "MEDIA_REPORT_PATH",
+    "PREVIEW_PROFILE",
+    "PREVIEW_RENDERS_DIR",
+    "PROJECT_ROOT",
+    "SCENES",
+    "TEXTURES_DIR",
+    "TOTAL_DURATION_SEC",
+    "RenderProfile",
+    "SceneSpec",
+    "build_scene_runtime_config",
+    "get_scene_by_id",
+]

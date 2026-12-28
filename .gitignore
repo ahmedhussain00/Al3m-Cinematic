@@ -1,0 +1,32 @@
+# Rendered frames and temporary outputs (never commit raw sequences)
+renders/preview/*
+renders/final/*
+!renders/preview/.gitkeep
+!renders/final/.gitkeep
+
+# Final media files kept in GitHub Releases, not git history
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.exr
+*.blend1
+*.blend2
+
+# Audio binary deliverable kept locally / optionally tracked if small; ignore large temp wavs
+assets/audio/*.tmp.wav
+assets/audio/_*.wav
+
+# Large temporary archives / caches
+*.tar.xz
+*.tar.gz
+*.zip
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+benchmarks/*.png
+benchmarks/*.exr

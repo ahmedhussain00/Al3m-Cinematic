@@ -1,0 +1,102 @@
+{
+  "title": "Earth: The Final Rotation \u2014 Original Procedural Soundtrack & SFX",
+  "file": "assets/audio/soundtrack.wav",
+  "provenance": "100% original procedural synthesis in Python (NumPy + SciPy) mastered with FFmpeg EBU R128 loudnorm. Zero copyrighted samples, zero narration, zero speech.",
+  "duration": 60.0,
+  "sample_rate": 48000,
+  "channels": 2,
+  "bit_depth": 24,
+  "num_samples": 2880000,
+  "peak_dbfs": -1.194,
+  "true_peak_4x_dbfs": -1.177,
+  "ebur128": {
+    "integrated_lufs": -14.4,
+    "loudness_range_lu": 12.3,
+    "true_peak_dbfs": -1.2
+  },
+  "rms_dbfs": -16.629,
+  "clipped_samples": 0,
+  "dc_offset_lr": [
+    -3.528e-05,
+    -3.68e-05
+  ],
+  "stereo_correlation_full": 0.4263,
+  "stereo_correlation_sub_120hz": 0.9675,
+  "start_20ms_peak_dbfs": -69.82,
+  "tail_59_85_to_60_00_max_abs": 0.0,
+  "tail_last_100ms_rms_dbfs": -120.0,
+  "cue_rms_breakdown": [
+    {
+      "cue": "01_orbit",
+      "start_sec": 0.0,
+      "end_sec": 10.0,
+      "description": "Orbit \u2014 deep D-minor cosmic drone, glass harmonics, solar wind",
+      "rms_dbfs": -22.14,
+      "peak_dbfs": -4.58,
+      "crest_db": 17.55
+    },
+    {
+      "cue": "02_city_instability",
+      "start_sec": 10.0,
+      "end_sec": 20.0,
+      "description": "City Instability \u2014 pressure drop, wind shear, metal groans, thunder, heartbeat accelerando",
+      "rms_dbfs": -15.0,
+      "peak_dbfs": -1.2,
+      "crest_db": 13.8
+    },
+    {
+      "cue": "03_ocean_waves",
+      "start_sec": 20.0,
+      "end_sec": 35.0,
+      "description": "Ocean Waves & Destruction \u2014 sub drop, colossal surf swell, wave slam, debris, brass braams",
+      "rms_dbfs": -13.83,
+      "peak_dbfs": -1.19,
+      "crest_db": 12.64
+    },
+    {
+      "cue": "04_aerial_ruins",
+      "start_sec": 35.0,
+      "end_sec": 45.0,
+      "description": "Aerial Over Ruined City \u2014 high wind, dissonant formant choir, 2 tower collapses, upward riser",
+      "rms_dbfs": -18.21,
+      "peak_dbfs": -3.21,
+      "crest_db": 15.0
+    },
+    {
+      "cue": "05_ascent_space",
+      "start_sec": 45.0,
+      "end_sec": 55.0,
+      "description": "Ascent to Space \u2014 cloud break swoop, atmospheric LPF exit, Dm(add9) resolution, muffled pulse",
+      "rms_dbfs": -18.55,
+      "peak_dbfs": -2.07,
+      "crest_db": 16.48
+    },
+    {
+      "cue": "06_pullback_darkness",
+      "start_sec": 55.0,
+      "end_sec": 60.0,
+      "description": "Pullback Into Darkness \u2014 solitary deep felt-bell tone, darkening LPF, fade to silence",
+      "rms_dbfs": -25.13,
+      "peak_dbfs": -8.76,
+      "crest_db": 16.38
+    }
+  ],
+  "seed": 20261227,
+  "ffprobe": {
+    "programs": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s24le",
+        "sample_rate": "48000",
+        "channels": 2,
+        "bits_per_sample": 24,
+        "duration_ts": 2880000
+      }
+    ],
+    "format": {
+      "duration": "60.000000",
+      "size": "17280044",
+      "bit_rate": "2304005"
+    }
+  }
+}
