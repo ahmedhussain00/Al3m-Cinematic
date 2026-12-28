@@ -1,7 +1,7 @@
 {
   "film_title": "Earth: The Final Rotation",
   "repository": "ahmedhussain00/Al3m-Cinematic",
-  "updated_utc": "2026-12-28T05:16:16.490386+00:00",
+  "updated_utc": "2026-12-28T05:16:45.454036+00:00",
   "git": {
     "branch": "main",
     "commit": "02aa31ad6b61fa731635841fd3d0e7c12806bfeb",
@@ -219,7 +219,9 @@
       "partial": false,
       "frame_count": 60,
       "size_bytes": 23367680,
-      "sha256": "adba1ff15ca620765e32db168bb0aa31a34d11961e4731eef83e16442535ea87"
+      "sha256": "adba1ff15ca620765e32db168bb0aa31a34d11961e4731eef83e16442535ea87",
+      "branch_url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_06_pullback_frames.tar",
+      "branch_size": 23367680
     }
   ],
   "partial_mp4": {
@@ -263,7 +265,7 @@
     "tag": "checkpoint-frames",
     "prerelease": true,
     "url": "https://github.com/ahmedhussain00/Al3m-Cinematic/releases/tag/checkpoint-frames",
-    "upload_status": "pending",
+    "upload_status": "uploads_github_com_http_401_mirrored_to_checkpoint_data_branch",
     "assets": {}
   },
   "github_backup_branch": {
@@ -271,9 +273,9 @@
     "url": "https://github.com/ahmedhussain00/Al3m-Cinematic/tree/checkpoint-data",
     "assets": {
       "CHECKPOINT.json": {
-        "size": 12002,
+        "size": 11758,
         "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/CHECKPOINT.json",
-        "sha": "cc688d73f8ac2444c45b26886dcf046fd689af7c"
+        "sha": "b434ac302e5a47bf11de211ffb14fa1275b924fd"
       },
       "Earth-The-Final-Rotation-partial-55s.mp4": {
         "size": 23459028,
@@ -281,9 +283,9 @@
         "sha": "b92d2689d9dc74b5e026ae157a5835a5c9b3fded"
       },
       "SHA256SUMS.txt": {
-        "size": 766,
+        "size": 861,
         "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/SHA256SUMS.txt",
-        "sha": "04a37b41e0ab564f74da96e80c5291a0710aa7bf"
+        "sha": "848db0de1db108b28452e93194ce3a6687a021e6"
       },
       "scene_01_orbit_frames.tar": {
         "size": 78899200,
@@ -314,6 +316,11 @@
         "size": 59648000,
         "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_05_ascent_frames.tar",
         "sha": "339748d325f347e8c30bc72f309afe545aeac06d"
+      },
+      "scene_06_pullback_frames.tar": {
+        "size": 23367680,
+        "url": "https://raw.githubusercontent.com/ahmedhussain00/Al3m-Cinematic/checkpoint-data/scene_06_pullback_frames.tar",
+        "sha": "98f74f99793c0ce98577999b2ba288ac4616b5b3"
       }
     }
   },
